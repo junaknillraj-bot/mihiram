@@ -1,230 +1,585 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="as">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MiHi_RaM (মিহি_ৰাম) — কবিতা, কিতাপ ও চিচি</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111411">
+  <meta name="description" content="মিহি_ৰাম (Junak) — কবিতা, কিতাপ আৰু সৰু সৰু টোকাৰ এখনি নিৰিবিলি ঘৰ।">
+  <title>মিহি_ৰাম — Junak | কবিতা আৰু কিতাপ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #171a21;
-      --text: #eef1f6;
-      --muted: #a4adbd;
-      --accent: #e0b15a;
-      --border: #272c38;
+      color-scheme: dark;
+      --ink: #e9e9dc;
+      --muted: #a4a99e;
+      --dim: #747c70;
+      --bg: #111411;
+      --panel: #181d18;
+      --panel-raised: #1e241e;
+      --line: rgba(224, 232, 209, .12);
+      --lime: #c4d28a;
+      --lime-strong: #d7e6a1;
+      --rust: #c58363;
+      --serif: "Noto Sans Bengali", sans-serif;
+      --sans: "Noto Sans Bengali", sans-serif;
+      --width: 1160px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body {
-      font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 7%, rgba(119, 139, 77, .12), transparent 34rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(15,17,21,0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--lime-strong); outline-offset: 4px; }
+    .wrap { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
     }
-    .nav {
-      max-width: 960px; margin: auto; padding: 14px 18px;
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(17, 20, 17, .86);
+      backdrop-filter: blur(18px);
     }
-    .brand { font-weight: 700; color: var(--accent); font-size: 1.15rem; text-decoration: none; }
-    .links a {
-      color: var(--text); text-decoration: none; margin-left: 14px; font-size: 0.95rem;
+    .nav-shell { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(196, 210, 138, .44);
+      border-radius: 50%;
+      color: var(--lime);
+      font-size: 17px;
     }
-    .links a:hover { color: var(--accent); }
-    main { max-width: 960px; margin: auto; padding: 28px 18px 64px; }
-    .hero {
-      background: linear-gradient(145deg, #1b1f29, #12151b);
-      border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-bottom: 36px;
+    .brand-name { font-size: 16px; font-weight: 700; letter-spacing: .015em; }
+    .brand-sub { display: block; margin-top: -5px; color: var(--dim); font-size: 10px; letter-spacing: .12em; }
+    .site-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
+    .site-nav a { color: var(--muted); font-size: 13px; transition: color .2s ease; }
+    .site-nav a:hover, .site-nav a:focus-visible { color: var(--lime-strong); }
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
     }
-    .hero h1 { font-size: 1.9rem; margin-bottom: 10px; }
-    .hero p { color: var(--muted); max-width: 65ch; margin-bottom: 18px; }
-    .btn {
-      display: inline-block; padding: 10px 16px; border-radius: 8px;
-      background: var(--accent); color: #111; font-weight: 600; text-decoration: none;
-      border: none; cursor: pointer; font-size: 0.92rem;
+
+    .hero { position: relative; overflow: hidden; padding: 104px 0 104px; }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: 52px;
+      right: max(4%, calc((100vw - var(--width)) / 2));
+      width: 440px;
+      height: 440px;
+      border: 1px solid rgba(196, 210, 138, .06);
+      border-radius: 50%;
+      box-shadow: 0 0 0 46px rgba(196, 210, 138, .018), 0 0 0 92px rgba(196, 210, 138, .014);
+      content: "";
+      pointer-events: none;
     }
-    .btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); margin-left: 8px; }
-    section { margin-bottom: 42px; }
-    h2 { font-size: 1.35rem; margin-bottom: 14px; border-left: 4px solid var(--accent); padding-left: 10px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .filter-btn {
-      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); cursor: pointer; font-size: 0.85rem;
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(310px, .75fr); align-items: center; gap: 9%; }
+    .hero h1 {
+      max-width: 720px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(48px, 7.7vw, 88px);
+      font-weight: 600;
+      letter-spacing: -.055em;
+      line-height: 1.23;
     }
-    .filter-btn.active { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    .hero h1 span { color: var(--lime); }
+    .hero-copy { max-width: 590px; margin: 22px 0 0; color: var(--muted); font-size: 16px; line-height: 2; }
+    .hero-copy strong { color: var(--ink); font-weight: 500; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 34px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 19px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
     }
-    .tag { font-size: 0.78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
-    .poem-text { white-space: pre-line; color: var(--text); font-size: 0.98rem; }
-    .copy-btn { align-self: flex-start; padding: 6px 11px; font-size: 0.82rem; border-radius: 6px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; }
-    .copy-btn:hover { color: var(--text); border-color: var(--accent); }
-    .book-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
-      display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--lime); color: #171b14; }
+    .button-primary:hover { background: var(--lime-strong); }
+    .button-secondary { border-color: var(--line); color: var(--ink); }
+    .button-secondary:hover { border-color: rgba(196, 210, 138, .55); color: var(--lime-strong); }
+    .button svg, .text-link svg { width: 15px; height: 15px; }
+    .hero-aside {
+      position: relative;
+      min-height: 365px;
+      display: grid;
+      place-items: center;
     }
-    .note { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
-    footer { border-top: 1px solid var(--border); text-align: center; padding: 24px 18px; color: var(--muted); font-size: 0.9rem; }
-    footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+    .cover {
+      position: relative;
+      display: flex;
+      width: min(278px, 80%);
+      aspect-ratio: .705;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 28px 25px;
+      border: 1px solid rgba(244, 231, 195, .23);
+      background:
+        radial-gradient(ellipse at 60% 32%, rgba(219, 171, 126, .26), transparent 40%),
+        linear-gradient(147deg, #56453a 0%, #302c25 43%, #1b221d 100%);
+      box-shadow: 18px 22px 55px rgba(0, 0, 0, .38);
+      transform: rotate(3deg);
+      transition: transform .35s ease;
+    }
+    .cover:hover { transform: rotate(0) translateY(-4px); }
+    .cover::before, .cover::after { position: absolute; content: ""; pointer-events: none; }
+    .cover::before {
+      inset: 12px;
+      border: 1px solid rgba(245, 225, 190, .18);
+    }
+    .cover::after {
+      right: -54px;
+      bottom: 52px;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(234, 202, 157, .27);
+      border-radius: 50%;
+      box-shadow: 0 0 0 22px rgba(234, 202, 157, .035), 0 0 0 48px rgba(234, 202, 157, .025);
+    }
+    .cover-small, .cover-title, .cover-author { position: relative; z-index: 1; }
+    .cover-small { color: #d6c6a9; font-size: 9px; letter-spacing: .19em; }
+    .cover-title { margin: auto 0; color: #f0dfc3; font-size: clamp(29px, 4vw, 42px); font-weight: 600; line-height: 1.5; }
+    .cover-title small { display: block; color: #d4c2a5; font-size: .43em; font-weight: 400; letter-spacing: .08em; }
+    .cover-author { color: #d6c6a9; font-size: 12px; letter-spacing: .1em; }
+    .cover-note { position: absolute; right: 0; bottom: 10%; color: var(--dim); font-size: 11px; writing-mode: vertical-rl; }
+    .hero-stats { display: flex; gap: 30px; margin-top: 43px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .hero-stats span { color: var(--dim); font-size: 11px; }
+    .hero-stats strong { display: block; color: var(--ink); font-size: 13px; font-weight: 500; }
+
+    .section { padding: 88px 0; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 33px; }
+    .section-heading h2 { margin: 0; font-size: clamp(30px, 4vw, 44px); font-weight: 600; letter-spacing: -.04em; line-height: 1.4; }
+    .section-heading p:not(.eyebrow) { max-width: 390px; margin: 0; color: var(--muted); font-size: 13px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-button {
+      padding: 7px 15px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      transition: all .2s ease;
+    }
+    .filter-button:hover, .filter-button[aria-pressed="true"] { border-color: var(--lime); background: rgba(196, 210, 138, .1); color: var(--lime-strong); }
+    .poem-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .poem-card {
+      display: flex;
+      min-height: 285px;
+      flex-direction: column;
+      padding: 24px 23px 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(140deg, rgba(30, 36, 30, .92), rgba(24, 29, 24, .8));
+      transition: border-color .2s ease, transform .2s ease, background .2s ease;
+    }
+    .poem-card:hover { transform: translateY(-4px); border-color: rgba(196, 210, 138, .33); background: var(--panel-raised); }
+    .poem-card[hidden] { display: none; }
+    .poem-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--dim); font-size: 10px; }
+    .poem-tag { color: var(--lime); }
+    .poem-card h3 { margin: 20px 0 8px; font-size: 19px; font-weight: 600; }
+    .poem-text { margin: 0; color: #c1c6b8; font-size: 13px; line-height: 2.05; white-space: pre-line; }
+    .poem-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 17px; }
+    .poem-index { color: var(--dim); font-size: 10px; letter-spacing: .1em; }
+    .copy-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 0 5px 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11px;
+      transition: color .2s ease;
+    }
+    .copy-button:hover { color: var(--lime-strong); }
+    .copy-button svg { width: 14px; height: 14px; }
+
+    .book-panel {
+      display: grid;
+      grid-template-columns: minmax(230px, .7fr) minmax(0, 1.3fr);
+      gap: 9%;
+      align-items: center;
+      padding: clamp(28px, 5vw, 60px);
+      border: 1px solid var(--line);
+      background: linear-gradient(115deg, rgba(196, 210, 138, .045), transparent 53%), var(--panel);
+    }
+    .book-art-wrap { display: grid; place-items: center; min-height: 335px; }
+    .book-art-wrap .cover { width: min(220px, 80%); }
+    .book-details h3 { margin: 0; font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: -.04em; }
+    .book-details .subtitle { margin: 5px 0 20px; color: var(--lime); font-size: 13px; }
+    .book-details > p:not(.eyebrow):not(.subtitle) { max-width: 570px; color: var(--muted); font-size: 14px; }
+    .book-specs { display: flex; flex-wrap: wrap; gap: 9px; margin: 24px 0; }
+    .book-specs span { padding: 6px 11px; border: 1px solid var(--line); color: #c3c8b9; font-size: 11px; }
+    .watermark-note { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0 25px; padding: 13px 15px; border-left: 2px solid var(--rust); background: rgba(197, 131, 99, .07); color: #c5b7a9; font-size: 12px; }
+    .watermark-note strong { color: #e0b69d; font-weight: 600; }
+    .book-buttons { display: flex; flex-wrap: wrap; gap: 11px; }
+    .book-placeholder { display: inline-flex; align-items: center; color: var(--dim); font-size: 11px; }
+
+    .notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .note-card { min-height: 205px; padding: 23px; border: 1px solid var(--line); background: var(--panel); }
+    .note-card .note-number { color: var(--lime); font-size: 10px; letter-spacing: .12em; }
+    .note-card p { margin: 19px 0 0; color: #d3d5ca; font-size: 15px; line-height: 2; }
+    .note-card small { display: block; margin-top: 15px; color: var(--dim); font-size: 11px; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12%; }
+    .about-copy h2 { max-width: 480px; margin: 0; font-size: clamp(30px, 4vw, 43px); font-weight: 600; letter-spacing: -.04em; line-height: 1.5; }
+    .about-copy h2 span { color: var(--lime); }
+    .about-copy > p:not(.eyebrow) { max-width: 510px; color: var(--muted); font-size: 14px; }
+    .about-side { align-self: center; padding-top: 20px; }
+    .about-quote { margin: 0; padding-left: 20px; border-left: 1px solid var(--lime); color: #d8dacd; font-size: 19px; line-height: 1.9; }
+    .about-quote cite { display: block; margin-top: 13px; color: var(--dim); font-size: 11px; font-style: normal; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .social-link { padding: 8px 14px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; transition: all .2s ease; }
+    .social-link:hover { border-color: var(--lime); color: var(--lime-strong); }
+    .site-footer { padding: 24px 0; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-row p { margin: 0; color: var(--dim); font-size: 11px; }
+    .footer-mark { color: var(--lime); font-size: 12px; }
+    .toast {
+      position: fixed;
+      z-index: 30;
+      right: 24px;
+      bottom: 24px;
+      padding: 11px 16px;
+      border: 1px solid rgba(196, 210, 138, .4);
+      background: #232a21;
+      color: var(--lime-strong);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(240px, .8fr); gap: 4%; }
+      .hero { padding: 78px 0; }
+      .hero-aside { min-height: 310px; }
+      .poem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .book-panel { gap: 5%; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(var(--width), calc(100% - 36px)); }
+      .nav-shell { min-height: 68px; }
+      .nav-toggle { display: grid; }
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 14px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(17, 20, 17, .98);
+      }
+      .site-nav.is-open { display: flex; flex-direction: column; }
+      .site-nav a { padding: 11px 0; border-bottom: 1px solid rgba(224, 232, 209, .07); }
+      .site-nav a:last-child { border-bottom: 0; }
+      .hero { padding: 66px 0 72px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero h1 { font-size: clamp(48px, 13vw, 72px); }
+      .hero-copy { font-size: 14px; }
+      .hero-aside { min-height: 280px; }
+      .cover { width: 205px; }
+      .cover-title { font-size: 34px; }
+      .cover-note { right: 8%; }
+      .hero-stats { gap: 20px; }
+      .section { padding: 66px 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 25px; }
+      .section-heading p:not(.eyebrow) { max-width: 100%; }
+      .poem-grid, .notes-grid { grid-template-columns: 1fr; }
+      .poem-card { min-height: 250px; }
+      .book-panel { grid-template-columns: 1fr; gap: 16px; padding: 25px 20px; }
+      .book-art-wrap { min-height: 290px; }
+      .book-art-wrap .cover { width: 190px; }
+      .about-grid { grid-template-columns: 1fr; gap: 22px; }
+      .about-side { padding-top: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <nav class="nav">
-      <a class="brand" href="#top">MiHi_RaM • মিহি_ৰাম</a>
-      <div class="links">
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="brand" href="#home" aria-label="মিহি_ৰাম — আৰম্ভণিলৈ যাওক">
+        <span class="brand-mark" aria-hidden="true">মি</span>
+        <span><span class="brand-name">মিহি_ৰাম</span><span class="brand-sub">JUNAK · শব্দৰ ঘৰ</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="মেনু খোলক" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="মূল নেভিগেচন">
         <a href="#poems">কবিতা</a>
         <a href="#books">কিতাপ</a>
-        <a href="#cc">চিচি</a>
+        <a href="#notes">চিচি</a>
         <a href="#about">মোৰ বিষয়ে</a>
-      </div>
-    </nav>
+      </nav>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <h1>আশা, বিষাদ আৰু ব্যংগৰ নিজস্ব ডিজিটেল ঘৰ</h1>
-      <p>Junak (MiHi_RaM)-ৰ সংগৃহীত অসমীয়া কবিতা, কিতাপৰ PDF সংকলন আৰু ফেচবুকৰ চিচিসমূহ একে ঠাইতে পঢ়ক, শ্বেয়াৰ কৰক।</p>
-      <a class="btn" href="#books">মৰহা ফুল পঢ়ক / ডাউনলোড</a>
-      <a class="btn secondary" href="#poems">কবিতাবোৰ চাওক</a>
-    </section>
-
-    <section id="poems">
-      <h2>কবিতা (Poetry)</h2>
-      <div class="filters">
-        <button class="filter-btn active" data-filter="all">সকলো</button>
-        <button class="filter-btn" data-filter="prem">প্ৰেম</button>
-        <button class="filter-btn" data-filter="sad">বিষাদ</button>
-        <button class="filter-btn" data-filter="satire">ব্যংগ</button>
-      </div>
-      <div class="grid" id="poemGrid"></div>
-    </section>
-
-    <section id="books">
-      <h2>কিতাপ (Books)</h2>
-      <div class="book-box">
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
         <div>
-          <div class="tag">A5 সংকলন • Free Reader Copy</div>
-          <h3 style="margin:6px 0;">মৰহা ফুল</h3>
-          <p style="color:var(--muted); max-width:52ch;">
-            প্ৰিণ্ট নোহোৱাকৈয়ে পাঠকৰ ওচৰ পোৱাবলৈ বিনামূলীয়া ডিজিটেল কপি। ডাউনলোড কৰাৰ আগতে নাম আৰু ৱেবছাইট Watermark দি ৰাখিব।
-          </p>
-          <p class="note">নিৰ্দেশনা: তলৰ লিংকত আপোনাৰ Google Drive / GitHub PDF লিংক বহুৱাওক।</p>
+          <p class="eyebrow">এখনি সৰু শব্দৰ ঘৰ · অসমীয়া লেখা</p>
+          <h1>কিছুমান কথা<br>কেৱল <span>কবিতাতেই</span><br>ক’ব পাৰি।</h1>
+          <p class="hero-copy"><strong>মই মিহি_ৰাম — Junak।</strong> দৈনন্দিন জীৱনৰ সৰু সৰু অনুভৱ, অলপ প্ৰেম, অলপ বিষাদ, আৰু নোকোৱা কথাবোৰ ইয়াত শব্দ হৈ থাকে। আহক, একেলগে পঢ়োঁ।</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#books">মৰহা ফুল পঢ়ক / ডাউনলোড <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="button button-secondary" href="#poems">কবিতাবোৰ চাওক <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          </div>
+          <div class="hero-stats" aria-label="লেখাৰ পৰিচয়">
+            <span><strong>অসমীয়া</strong>মাতৃভাষাৰ শব্দ</span>
+            <span><strong>কবিতা · টোকা</strong>মনলৈ অহা কথাবোৰ</span>
+            <span><strong>Junak</strong>কলমৰ নাম</span>
+          </div>
         </div>
-        <div>
-          <a class="btn" id="bookDownloadLink" href="YOUR_BOOK_PDF_LINK_HERE" target="_blank" rel="noopener">PDF ডাউনলোড কৰক</a>
+        <div class="hero-aside" aria-label="মৰহা ফুল কিতাপৰ বেটুপাত">
+          <div class="cover">
+            <span class="cover-small">কবিতা সংকলন · ০১</span>
+            <div class="cover-title">মৰহা<br>ফুল<small>শুকান পাহিতো গোন্ধ থাকে</small></div>
+            <span class="cover-author">মিহি_ৰাম · JUNAK</span>
+          </div>
+          <span class="cover-note">এখনি পঢ়িব পৰা কিতাপ</span>
         </div>
       </div>
     </section>
 
-    <section id="cc">
-      <h2>চিচি ও চুটি লেখা (CC &amp; Notes)</h2>
-      <div class="grid" id="ccGrid"></div>
+    <section class="section" id="poems">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">শব্দৰ টুকুৰা</p><h2>কবিতাবোৰ</h2></div>
+          <p>মন গ’লেই পঢ়ক। ভাল লাগিলে কপি কৰি নিজৰ আপোন মানুহজনলৈ পঠিয়াই দিয়ক।</p>
+        </div>
+        <div class="filter-row" role="group" aria-label="কবিতাৰ শ্ৰেণী বাছনি কৰক">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">সকলো</button>
+          <button class="filter-button" type="button" data-filter="love" aria-pressed="false">প্ৰেম</button>
+          <button class="filter-button" type="button" data-filter="sadness" aria-pressed="false">বিষাদ</button>
+          <button class="filter-button" type="button" data-filter="satire" aria-pressed="false">ব্যংগ</button>
+        </div>
+        <div class="poem-grid">
+          <article class="poem-card" data-category="love">
+            <div class="poem-meta"><span class="poem-tag">প্ৰেম</span><span>এটা সৰু অভ্যাস</span></div>
+            <h3>তোমাৰ নাম</h3>
+            <p class="poem-text">বতাহজাকে খিৰিকী চুলেই<br>মই তোমাৰ নামটো ভাবোঁ—<br>বাহিৰত কোনো নাথাকিলেও<br>ঘৰখন আপোন লাগে।</p>
+            <div class="poem-bottom"><span class="poem-index">কবিতা · ০১</span><button class="copy-button" type="button" aria-label="তোমাৰ নাম কবিতাটো কপি কৰক"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>কপি</span></button></div>
+          </article>
+          <article class="poem-card" data-category="sadness">
+            <div class="poem-meta"><span class="poem-tag">বিষাদ</span><span>নীৰৱতাৰ কথা</span></div>
+            <h3>খালী চকীখন</h3>
+            <p class="poem-text">চাহকাপ এতিয়াও দুখনেই ৰাখোঁ,<br>অভ্যাসবোৰে খবৰ নাপায়<br>কোন কোন মানুহ<br>ঘৰ এৰি গুচি গ’ল।</p>
+            <div class="poem-bottom"><span class="poem-index">কবিতা · ০২</span><button class="copy-button" type="button" aria-label="খালী চকীখন কবিতাটো কপি কৰক"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>কপি</span></button></div>
+          </article>
+          <article class="poem-card" data-category="satire">
+            <div class="poem-meta"><span class="poem-tag">ব্যংগ</span><span>আজিৰ বাতৰি</span></div>
+            <h3>বহুত ব্যস্ত</h3>
+            <p class="poem-text">সকলোৰে সময় নাই,<br>সকলোৱে সময়ৰ কথা কয়—<br>ঘড়ীটোৱে মনে মনে<br>হাঁহি থাকে।</p>
+            <div class="poem-bottom"><span class="poem-index">কবিতা · ০৩</span><button class="copy-button" type="button" aria-label="বহুত ব্যস্ত কবিতাটো কপি কৰক"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>কপি</span></button></div>
+          </article>
+          <article class="poem-card" data-category="love">
+            <div class="poem-meta"><span class="poem-tag">প্ৰেম</span><span>বাটৰ কাষত</span></div>
+            <h3>একে বাট</h3>
+            <p class="poem-text">তুমি অলপ আগত খোজ কাঢ়া,<br>মই পিছত—<br>বাটটো দীঘল হ’লেও<br>দূৰত্বটো ইমান নহয়।</p>
+            <div class="poem-bottom"><span class="poem-index">কবিতা · ০৪</span><button class="copy-button" type="button" aria-label="একে বাট কবিতাটো কপি কৰক"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>কপি</span></button></div>
+          </article>
+          <article class="poem-card" data-category="sadness">
+            <div class="poem-meta"><span class="poem-tag">বিষাদ</span><span>বৰষুণৰ দিন</span></div>
+            <h3>জীপাল স্মৃতি</h3>
+            <p class="poem-text">বৰষুণজাক ৰৈ গ’ল,<br>ভিজা বাটটো শুকাল—<br>মাথোঁ মনৰ এচুকত<br>এজাক বৰষুণ থাকি গ’ল।</p>
+            <div class="poem-bottom"><span class="poem-index">কবিতা · ০৫</span><button class="copy-button" type="button" aria-label="জীপাল স্মৃতি কবিতাটো কপি কৰক"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>কপি</span></button></div>
+          </article>
+          <article class="poem-card" data-category="satire">
+            <div class="poem-meta"><span class="poem-tag">ব্যংগ</span><span>সৰু পৰামৰ্শ</span></div>
+            <h3>সকলো ঠিক</h3>
+            <p class="poem-text">“সকলো ঠিকেই আছে”<br>বুলি ক’লে<br>প্ৰশ্নবোৰে আৰু<br>বিৰক্ত নকৰে।</p>
+            <div class="poem-bottom"><span class="poem-index">কবিতা · ০৬</span><button class="copy-button" type="button" aria-label="সকলো ঠিক কবিতাটো কপি কৰক"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>কপি</span></button></div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="about">
-      <h2>মোৰ বিষয়ে ও যোগাযোগ</h2>
-      <div class="card">
-        <p class="poem-text">মই যদুমণি তাঁতী (MiHi_RaM / Junak)। দেৰগাঁও আৰু গুৱাহাটীৰ স্মৃতি, গাঁৱলীয়া জীৱন আৰু চহৰীয়া ব্যস্ততাৰ মাজত লিখা শব্দবোৰ ইয়াত সংৰক্ষণ কৰিছোঁ।</p>
-        <div>
-          <a class="btn secondary" style="margin-left:0;" href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
-          <a class="btn secondary" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+    <section class="section" id="books">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">প্ৰথম কবিতা সংকলন</p><h2>এখনি কিতাপ</h2></div>
+          <p>শব্দবোৰৰ মাজত অলপ সময় কটাবলৈ—আপোনাৰ বাবে এখনি পঢ়িব পৰা কিতাপ।</p>
+        </div>
+        <div class="book-panel">
+          <div class="book-art-wrap" aria-hidden="true">
+            <div class="cover">
+              <span class="cover-small">কবিতা সংকলন · ০১</span>
+              <div class="cover-title">মৰহা<br>ফুল<small>শুকান পাহিতো গোন্ধ থাকে</small></div>
+              <span class="cover-author">মিহি_ৰাম · JUNAK</span>
+            </div>
+          </div>
+          <div class="book-details">
+            <p class="eyebrow">A5 · Free Reader Copy</p>
+            <h3>মৰহা ফুল</h3>
+            <p class="subtitle">শুকান পাহিতো গোন্ধ থাকে</p>
+            <p>প্ৰেম, অপেক্ষা, স্মৃতি আৰু নোকোৱা কথাৰ মাজেৰে আগবঢ়া কবিতাৰ সংকলন। এই পঢ়ুৱৈ-প্ৰতিটো আপোনাৰ বাবে বিনামূলীয়া।</p>
+            <div class="book-specs"><span>A5 আকাৰ</span><span>অসমীয়া ভাষা</span><span>Free reader copy</span></div>
+            <div class="watermark-note"><span aria-hidden="true">✳</span><span><strong>এটি অনুৰোধ</strong> — এই কপিটো ব্যক্তিগত পঢ়াৰ বাবে। কপিটোত পাঠকৰ নামৰ watermark থাকিব; অনুগ্ৰহ কৰি অনুমতি অবিহনে পুনৰ বিতৰণ নকৰিব।</span></div>
+            <div class="book-buttons">
+              <a class="button button-primary" href="morha-phool-a5-reader-copy.pdf" download>PDF ডাউনলোড <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></a>
+              <span class="book-placeholder">PDF ফাইলৰ লিংক যোগ কৰিবলগীয়া placeholder</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="notes">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">সৰু সৰু ভাবনা</p><h2>চিচি / Short Notes</h2></div>
+          <p>কবিতা নহ’লেও মনত ৰৈ যোৱা কেইটামান কথা।</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card"><span class="note-number">টোকা · ০১</span><p>কিছুমান মানুহে বিদায় নকয়। মাথোঁ এদিনৰ পৰা ফোনটো আৰু নাহে।</p><small>নীৰৱতাৰ টোকাবহী</small></article>
+          <article class="note-card"><span class="note-number">টোকা · ০২</span><p>নিজকে বুজি পোৱাটোও কেতিয়াবা এক প্ৰকাৰৰ ঘৰলৈ উভতি অহা।</p><small>নিজৰ বাবে লিখা</small></article>
+          <article class="note-card"><span class="note-number">টোকা · ০৩</span><p>এটা ভাল দিন মানে সদায় ডাঙৰ কিবা নহয়—কেতিয়াবা গৰম চাহ আৰু অলপ ৰ’দ।</p><small>দিনটোৰ সৰু সুখ</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">লেখাৰ আঁৰৰ মানুহজন</p>
+          <h2>মোৰ নাম Junak।<br><span>মিহি_ৰাম</span> বুলি লিখোঁ।</h2>
+          <p>অসমীয়া ভাষা আৰু মানুহৰ সৰু সৰু গল্পবোৰৰ প্ৰতি মোৰ মৰম। এই পৃষ্ঠাখন মোৰ কবিতা, কিতাপ আৰু মনলৈ অহা কথাবোৰ একেলগে থোৱা এখনি ঠাই। পঢ়িবলৈ অহাৰ বাবে ধন্যবাদ।</p>
+          <div class="social-links">
+            <a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+            <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          </div>
+        </div>
+        <div class="about-side">
+          <blockquote class="about-quote">“লিখোঁ, কাৰণ কিছুমান অনুভৱ কেৱল নীৰৱ হৈ থাকিব নোৱাৰে।”<cite>— মিহি_ৰাম</cite></blockquote>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div>© <span id="year"></span> MiHi_RaM (মিহি_ৰাম) — সকলো লেখা সংৰক্ষিত।</div>
-    <div style="margin-top:8px;">
-      <a href="#top">ওপৰলৈ</a>
-      <a href="#books">কিতাপ</a>
-      <a href="#cc">চিচি</a>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© <span id="year"></span> মিহি_ৰাম · Junak. মৰমেৰে লিখা।</p>
+      <a class="footer-mark" href="#home">ওপৰলৈ ↑</a>
     </div>
   </footer>
-
+  <div class="toast" role="status" aria-live="polite"></div>
   <script>
-    // ইয়াত আপোনাৰ কবিতাবোৰ যোগ কৰক / সলাওক
-    const poems = [
-      {
-        title: "অপেক্ষাৰ শেষ শাৰী",
-        category: "prem",
-        text: "দূৰ দিগন্তত হালধীয়া আঁচল উৰে,\nমোৰ বুকুত মাথোঁ পুৰণি চিঠিৰ সুৰ।"
-      },
-      {
-        title: "নিঃশব্দ সন্ধ্যা",
-        category: "sad",
-        text: "সপোনবোৰ ডাঙৰ আছিল,\nসময়ৰ সোঁতত ক্লান্তি লুকাই ৰ'ল।"
-      },
-      {
-        title: "দেৰগাঁৱৰ ব্ৰেকিং নিউজ",
-        category: "satire",
-        text: "বয়স বাঢ়িছে, তথাপি গাখীৰৰ পেকেট\nদাঁতেৰে ফালি খোৱাৰ অভ্যাস নগ'ল।"
-      }
-    ];
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const poems = document.querySelectorAll(".poem-card");
+    const toast = document.querySelector(".toast");
+    let toastTimer;
 
-    // ইয়াত আপোনাৰ চিচি / চুটি লেখাবোৰ যোগ কৰক
-    const ccNotes = [
-      { tag: "CC #01", text: "পাব্লিচিটিৰ বাবে প্ৰথম চৰ্ত: লেখাটো সহজ হওক, পাঠকে নিজকে বিচাৰি পাওক।" },
-      { tag: "CC #02", text: "ফেচবুকত ডুবি যোৱা কবিতাবোৰ ৱেবছাইটত থলেহে প্ৰকৃত আৰ্কাইভ হয়।" }
-    ];
-
-    const poemGrid = document.getElementById("poemGrid");
-    const ccGrid = document.getElementById("ccGrid");
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function renderPoems(filter = "all") {
-      poemGrid.innerHTML = "";
-      const list = filter === "all" ? poems : poems.filter(p => p.category === filter);
-      list.forEach(p => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div>
-            <div class="tag">${p.category}</div>
-            <h3 style="margin:4px 0 8px;">${p.title}</h3>
-            <div class="poem-text">${p.text}</div>
-          </div>
-          <button class="copy-btn" type="button">কপি কৰক</button>
-        `;
-        card.querySelector(".copy-btn").addEventListener("click", (e) => {
-          navigator.clipboard?.writeText(`${p.title}\n\n${p.text}`);
-          e.target.textContent = "কপি হ'ল";
-          setTimeout(() => (e.target.textContent = "কপি কৰক"), 1500);
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        poems.forEach((poem) => {
+          poem.hidden = filter !== "all" && poem.dataset.category !== filter;
         });
-        poemGrid.appendChild(card);
-      });
-    }
-
-    function renderCC() {
-      ccGrid.innerHTML = "";
-      ccNotes.forEach(n => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="tag">${n.tag}</div>
-          <div class="poem-text">${n.text}</div>
-        `;
-        ccGrid.appendChild(card);
-      });
-    }
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderPoems(btn.dataset.filter);
       });
     });
 
-    renderPoems();
-    renderCC();
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2200);
+    }
+
+    document.querySelectorAll(".copy-button").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const card = button.closest(".poem-card");
+        const title = card.querySelector("h3").textContent;
+        const text = `${title}\n${card.querySelector(".poem-text").textContent}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("কবিতাটো কপি কৰা হ’ল");
+        } catch (error) {
+          const field = document.createElement("textarea");
+          field.value = text;
+          field.setAttribute("readonly", "");
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.append(field);
+          field.select();
+          const copied = document.execCommand("copy");
+          field.remove();
+          if (!copied) {
+            showToast("কপি কৰিব পৰা নগ’ল — কবিতাটো বাছি কপি কৰক");
+            return;
+          }
+          showToast("কবিতাটো কপি কৰা হ’ল");
+        }
+      });
+    });
+
+    const navToggle = document.querySelector(".nav-toggle");
+    const nav = document.querySelector(".site-nav");
+    navToggle.addEventListener("click", () => {
+      const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!isOpen));
+      navToggle.setAttribute("aria-label", isOpen ? "মেনু খোলক" : "মেনু বন্ধ কৰক");
+      nav.classList.toggle("is-open", !isOpen);
+    });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "মেনু খোলক");
+      });
+    });
+    document.querySelector("#year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
